@@ -1,13 +1,13 @@
 /**
- * Async contact form submission via FormSubmit JSON AJAX endpoint.
+ * Async contact form submission via same-origin Vercel Function (/api/contact).
  */
 export function initContactForm() {
   const form = document.getElementById('contactForm');
   const feedback = document.getElementById('formFeedback');
   if (!form || !feedback) return;
 
-  const showNetworkFallbackError = () => {
-    feedback.textContent = 'Could not reach FormSubmit (blocked by browser extension, network, or service issue). Email directly: ';
+  const showDirectEmailFallback = (prefixText) => {
+    feedback.textContent = `${prefixText} Email directly: `;
     const mailLink = document.createElement('a');
     mailLink.href = 'mailto:kuntalsarkar96744@gmail.com';
     mailLink.textContent = 'kuntalsarkar96744@gmail.com';
@@ -27,7 +27,7 @@ export function initContactForm() {
     feedback.textContent = 'Sending your message...';
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/kuntalsarkar96744@gmail.com', {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -35,22 +35,27 @@ export function initContactForm() {
         },
         body: JSON.stringify(payload)
       });
-      const result = await response.json();
-      const isSuccess = response.ok && (result.success === true || result.success === 'true');
+      const result = await response.json().catch(() => ({}));
 
-      if (!isSuccess) {
-        throw new Error(result.message || 'Message could not be sent. Please try again.');
+      if (!response.ok || !result.ok) {
+        if (response.status >= 500) {
+          feedback.style.display = '';
+          feedback.className = 'form-feedback error';
+          showDirectEmailFallback(result.error || 'Unable to send message right now.');
+          return;
+        }
+        throw new Error(result.error || 'Message could not be sent. Please check your input.');
       }
 
       feedback.style.display = '';
       feedback.className = 'form-feedback success';
-      feedback.textContent = 'Message sent successfully. Thank you!';
+      feedback.textContent = result.message || 'Message sent successfully. Thank you!';
       form.reset();
     } catch (error) {
       feedback.style.display = '';
       feedback.className = 'form-feedback error';
       if (error instanceof TypeError) {
-        showNetworkFallbackError();
+        showDirectEmailFallback('Network error sending message.');
       } else {
         feedback.textContent = error.message || 'Message could not be sent. Please try again.';
       }

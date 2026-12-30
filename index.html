@@ -648,9 +648,7 @@
           </div>
 
           <div class="contact-form-wrapper glass-panel reveal-right">
-            <form class="contact-form" id="contactForm" action="https://formsubmit.co/kuntalsarkar96744@gmail.com" method="POST">
-              <input type="hidden" name="_captcha" value="false" />
-              <input type="hidden" name="_template" value="table" />
+            <form class="contact-form" id="contactForm" action="/api/contact" method="POST">
               <input type="text" name="_honey" style="display: none" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
               <div class="form-group">
@@ -665,7 +663,7 @@
 
               <div class="form-group">
                 <label for="subject">Subject</label>
-                <input type="text" id="subject" name="_subject" placeholder="Full-Stack Role / Project Inquiry" required />
+                <input type="text" id="subject" name="subject" placeholder="Full-Stack Role / Project Inquiry" required />
               </div>
 
               <div class="form-group">
