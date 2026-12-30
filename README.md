@@ -50,4 +50,4 @@ Then open `http://localhost:8000` in your browser.
 
 1. Import the GitHub repository in Vercel (Framework Preset: **Other**, no build command required).
 2. Connect your custom domain under **Settings → Domains**.
-3. Update the canonical URL (`https://kuntalsarkar.dev`) in `index.html`, `robots.txt`, `sitemap.xml`, and `llms.txt` to match your chosen domain.
+3. If you attach a custom domain later, update the canonical URL (`https://kuntalsarkar-portfolio.vercel.app`) in `index.html`, `robots.txt`, `sitemap.xml`, and `llms.txt`.

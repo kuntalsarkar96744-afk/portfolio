@@ -10,7 +10,7 @@
 - **Email:** kuntalsarkar96744@gmail.com
 - **GitHub:** https://github.com/kuntalsarkar96744-afk
 - **LinkedIn:** https://www.linkedin.com/in/kuntal-sarkar-418962290
-- **Website:** https://kuntalsarkar.dev/
+- **Website:** https://kuntalsarkar-portfolio.vercel.app/
 
 ## Technical Stack
 - **Frontend:** React.js, Next.js, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Bootstrap, Responsive UI/UX
