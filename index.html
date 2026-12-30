@@ -14,19 +14,25 @@
   <link rel="canonical" href="https://kuntalsarkar-portfolio.vercel.app/" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 
-  <!-- Open Graph / Social Previews -->
+  <!-- Open Graph / Social Previews (LinkedIn, WhatsApp, Slack, Discord) -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kuntal Sarkar — Portfolio" />
   <meta property="og:title" content="Kuntal Sarkar | Full-Stack Web Developer" />
   <meta property="og:description" content="Full-Stack Web Developer building end-to-end web applications with React, Next.js, PHP, MySQL, Supabase, and AI integrations." />
   <meta property="og:url" content="https://kuntalsarkar-portfolio.vercel.app/" />
-  <meta property="og:image" content="https://kuntalsarkar-portfolio.vercel.app/assets/kuntal.jpeg" />
+  <meta property="og:image" content="https://kuntalsarkar-portfolio.vercel.app/assets/og-preview.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta property="og:image:alt" content="Kuntal Sarkar — Full-Stack Web Developer portfolio preview card" />
   <meta property="og:locale" content="en_IN" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Kuntal Sarkar | Full-Stack Web Developer" />
   <meta name="twitter:description" content="Full-Stack Web Developer building scalable web applications, APIs, databases, and responsive interfaces." />
-  <meta name="twitter:image" content="https://kuntalsarkar-portfolio.vercel.app/assets/kuntal.jpeg" />
+  <meta name="twitter:image" content="https://kuntalsarkar-portfolio.vercel.app/assets/og-preview.png" />
+  <meta name="twitter:image:alt" content="Kuntal Sarkar — Full-Stack Web Developer portfolio preview card" />
 
   <!-- Apply saved theme before paint to prevent flicker -->
   <script>
@@ -643,6 +649,10 @@
 
           <div class="contact-form-wrapper glass-panel reveal-right">
             <form class="contact-form" id="contactForm" action="https://formsubmit.co/kuntalsarkar96744@gmail.com" method="POST">
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="text" name="_honey" style="display: none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
               <div class="form-group">
                 <label for="name">Your Name</label>
                 <input type="text" id="name" name="name" autocomplete="name" placeholder="John Doe" required />

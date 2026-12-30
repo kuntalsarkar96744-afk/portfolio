@@ -11,7 +11,6 @@ export function initContactForm() {
 
     const submitButton = form.querySelector('button[type="submit"]');
     const formData = new FormData(form);
-    const payload = Object.fromEntries(formData.entries());
 
     if (submitButton) submitButton.disabled = true;
     feedback.className = 'form-feedback';
@@ -22,15 +21,15 @@ export function initContactForm() {
       const response = await fetch('https://formsubmit.co/ajax/kuntalsarkar96744@gmail.com', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Accept: 'application/json'
         },
-        body: JSON.stringify(payload)
+        body: formData
       });
       const result = await response.json();
+      const isSuccess = response.ok && (result.success === true || result.success === 'true');
 
-      if (!response.ok || result.success === false) {
-        throw new Error('Message could not be sent. Please try again.');
+      if (!isSuccess) {
+        throw new Error(result.message || 'Message could not be sent. Please try again.');
       }
 
       feedback.style.display = '';

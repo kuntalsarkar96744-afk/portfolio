@@ -12,6 +12,7 @@ portfolio/
 ├── llms.txt                # Plain-Markdown portfolio summary for AI crawlers
 ├── assets/
 │   ├── favicon.svg         # Vector site icon
+│   ├── og-preview.png      # 1200x627 LinkedIn / Open Graph preview card
 │   └── kuntal.jpeg         # Profile photo asset
 ├── certificates/
 │   ├── certificate.pdf
