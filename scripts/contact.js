@@ -1,16 +1,25 @@
 /**
- * Async contact form submission via FormSubmit AJAX endpoint.
+ * Async contact form submission via FormSubmit JSON AJAX endpoint.
  */
 export function initContactForm() {
   const form = document.getElementById('contactForm');
   const feedback = document.getElementById('formFeedback');
   if (!form || !feedback) return;
 
+  const showNetworkFallbackError = () => {
+    feedback.textContent = 'Could not reach FormSubmit (blocked by browser extension, network, or service issue). Email directly: ';
+    const mailLink = document.createElement('a');
+    mailLink.href = 'mailto:kuntalsarkar96744@gmail.com';
+    mailLink.textContent = 'kuntalsarkar96744@gmail.com';
+    feedback.appendChild(mailLink);
+  };
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const submitButton = form.querySelector('button[type="submit"]');
     const formData = new FormData(form);
+    const payload = Object.fromEntries(formData.entries());
 
     if (submitButton) submitButton.disabled = true;
     feedback.className = 'form-feedback';
@@ -21,9 +30,10 @@ export function initContactForm() {
       const response = await fetch('https://formsubmit.co/ajax/kuntalsarkar96744@gmail.com', {
         method: 'POST',
         headers: {
+          'Content-Type': 'application/json',
           Accept: 'application/json'
         },
-        body: formData
+        body: JSON.stringify(payload)
       });
       const result = await response.json();
       const isSuccess = response.ok && (result.success === true || result.success === 'true');
@@ -39,7 +49,11 @@ export function initContactForm() {
     } catch (error) {
       feedback.style.display = '';
       feedback.className = 'form-feedback error';
-      feedback.textContent = error.message || 'Message could not be sent. Please try again.';
+      if (error instanceof TypeError) {
+        showNetworkFallbackError();
+      } else {
+        feedback.textContent = error.message || 'Message could not be sent. Please try again.';
+      }
     } finally {
       if (submitButton) submitButton.disabled = false;
     }
