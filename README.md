@@ -1,54 +1,53 @@
-# Kuntal Sarkar - Developer Portfolio
+# Kuntal Sarkar — Full-Stack Web Developer Portfolio
 
-A responsive, high-performance portfolio website built with pure semantic HTML5, modern CSS3, and vanilla JavaScript. Features a dark slate tech aesthetic with cyan and violet accents, dynamic canvas particles, 3D tilt effects, light/dark mode, and scroll animations.
+A modular, high-performance portfolio built with semantic HTML5, modular CSS3, and ES-module Vanilla JavaScript—designed for instant readability by both humans and search/AI crawlers with zero build-step overhead.
 
-## 🌟 Key Features
+## Project Structure
 
-- **Dark / Light Theme Switch**: Sleek dark slate (#0b0f17) palette with cyan/violet neon glows, plus a high-contrast light mode saved to `localStorage`.
-- **Interactive Particle Network**: Lightweight HTML5 Canvas background with mouse-interactive connecting nodes.
-- **Scroll-Triggered Reveals**: Smooth fade, slide, and scale transitions driven by the native `IntersectionObserver` API.
-- **Interactive 3D Tilt**: Perspective card tilting on hover for project, skill, and stat cards.
-- **Dynamic Typewriter**: Hero section role animation with smooth cursor blinking.
-- **Zero Framework Dependencies**: Pure Vanilla JS & CSS — loads instantly with no build or compilation steps.
-- **Fully Responsive**: Optimized for mobile, tablet, and widescreen layouts with hamburger navigation.
-
-## 🚀 How to Publish to GitHub Pages
-
-To publish this portfolio to your GitHub account (`https://github.com/kuntalsarkar96744-afk`):
-
-### 1. Create a New Repository on GitHub
-1. Log in to your GitHub account.
-2. Click **New** (or go to `https://github.com/new`).
-3. Set the repository name to `portfolio` (or `kuntalsarkar96744-afk.github.io` for a root user page).
-4. Keep it **Public** and leave "Initialize with README" unchecked.
-5. Click **Create repository**.
-
-### 2. Push Your Code Using Git
-Open your local terminal inside the portfolio folder:
-
-```bash
-# Initialize git repository
-git init
-
-# Stage all portfolio files
-git add .
-
-# Create initial commit
-git commit -m "Initial commit: Kuntal Sarkar Developer Portfolio"
-
-# Rename branch to main
-git branch -M main
-
-# Link remote repository (replace with your repository URL)
-git remote add origin https://github.com/kuntalsarkar96744-afk/portfolio.git
-
-# Push code to GitHub
-git push -u origin main
+```text
+portfolio/
+├── index.html              # Semantic HTML5 document + JSON-LD Schema.org + Open Graph SEO
+├── robots.txt              # Search & AI crawler instructions
+├── sitemap.xml             # Canonical XML sitemap
+├── llms.txt                # Plain-Markdown portfolio summary for AI crawlers
+├── assets/
+│   ├── favicon.svg         # Vector site icon
+│   └── kuntal.jpeg         # Profile photo asset
+├── certificates/
+│   ├── certificate.pdf
+│   └── completation.pdf
+├── styles/
+│   ├── base.css            # Theme tokens, reset, typography, glass panel, a11y & reduced motion
+│   ├── navbar.css          # Header, navigation links, theme toggle, mobile drawer
+│   ├── hero.css            # Hero layout, typewriter, terminal card
+│   ├── about.css           # About card, info grid, stats
+│   ├── skills.css          # Full-stack skill groups
+│   ├── experience.css      # Career & education timeline + certificates
+│   ├── projects.css        # Featured project cards & highlights
+│   ├── achievements.css    # Achievements & hackathons
+│   └── contact.css         # Contact info, form & footer
+└── scripts/
+    ├── main.js             # Entry point bootstrapping all modules
+    ├── theme.js            # Light/Dark mode persistence
+    ├── particles.js        # Canvas particle network (pauses when hidden / reduced-motion)
+    ├── typewriter.js       # Hero role typewriter
+    ├── animations.js       # Scroll reveal, counters, 3D tilt, GPU cursor glow
+    ├── navigation.js       # Accessible mobile drawer & passive scroll highlight
+    └── contact.js          # Async contact form submission
 ```
 
-### 3. Enable GitHub Pages (Instant Live Website)
-1. In your repository on GitHub, click **Settings** > **Pages** (in the left sidebar).
-2. Under **Build and deployment** > **Source**, select **Deploy from a branch**.
-3. Choose branch `main` and folder `/ (root)`, then click **Save**.
-4. Within 1–2 minutes, your website will be live at:
-   `https://kuntalsarkar96744-afk.github.io/portfolio/`
+## Run Locally
+
+Because `scripts/main.js` uses native ES modules (`type="module"`), serve the directory over HTTP:
+
+```powershell
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000` in your browser.
+
+## Deploy on Vercel
+
+1. Import the GitHub repository in Vercel (Framework Preset: **Other**, no build command required).
+2. Connect your custom domain under **Settings → Domains**.
+3. Update the canonical URL (`https://kuntalsarkar.dev`) in `index.html`, `robots.txt`, `sitemap.xml`, and `llms.txt` to match your chosen domain.

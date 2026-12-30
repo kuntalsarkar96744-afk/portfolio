@@ -1,0 +1,31 @@
+# Kuntal Sarkar — Full-Stack Web Developer
+
+> Portfolio of Kuntal Sarkar, a Full-Stack Web Developer and BCA student (2023–2027) at RCC Institute of Information Technology (MAKAUT), based in Howrah, West Bengal, India.
+
+## Core Profile
+- **Name:** Kuntal Sarkar
+- **Role:** Full-Stack Web Developer
+- **Location:** Howrah, West Bengal, India
+- **Education:** BCA at RCC Institute of Information Technology (MAKAUT), 79% academic standing
+- **Email:** kuntalsarkar96744@gmail.com
+- **GitHub:** https://github.com/kuntalsarkar96744-afk
+- **LinkedIn:** https://www.linkedin.com/in/kuntal-sarkar-418962290
+- **Website:** https://kuntalsarkar.dev/
+
+## Technical Stack
+- **Frontend:** React.js, Next.js, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Bootstrap, Responsive UI/UX
+- **Backend & Databases:** PHP, MySQL, Supabase, Python, Java, C, RESTful APIs, Authentication (Auth/OAuth)
+- **Cloud, AI & Hardware:** Vercel Deployment, Git & GitHub, Google Gemini API, ESP32 IoT
+
+## Experience
+- **Frontend Developer Intern — Marko & Brando** (Sep 2026 – Present): Dynamic client-facing web interfaces, responsive UI patterns, performance optimization.
+- **Web Developer Intern — NIIT Limited** (Jul 2026 – Aug 2026): Full-cycle web development, modular JavaScript, responsive web architecture.
+
+## Featured Projects
+- **Credify — Scam Detection & Trust Verification**: https://credify-eight.vercel.app (Source: https://github.com/Mahima-30012004/Credify) — Full-stack placement and trust verification app built with Next.js, React, Supabase, and Google Gemini API.
+- **Evento — Modern Event Management Hub**: https://evento-nadf.vercel.app/ (Source: https://github.com/kuntalsarkar96744-afk/evento) — Event management platform built with React, Next.js, and Tailwind CSS.
+- **Student Management System**: https://student-success-intelligence-system-3ycvw224yrfuezt2qcdwnd.streamlit.app/ (Source: https://github.com/kuntalsarkar96744-afk/Student-Success-Intelligence-System) — Academic database platform with role-based access control and CRUD pipelines.
+
+## Achievements
+- Finalist — 9th Inter-College Prototype Design for Mankind (Heritage Institute of Technology)
+- Participant — OMTECH Hackathon Program (OmDayal Group of Institutions)
