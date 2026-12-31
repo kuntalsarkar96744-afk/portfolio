@@ -6,6 +6,22 @@ export function initContactForm() {
   const feedback = document.getElementById('formFeedback');
   if (!form || !feedback) return;
 
+  const contactSection = document.getElementById('contact');
+  const nameInput = document.getElementById('name');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('a[data-focus-contact]').forEach((trigger) => {
+    trigger.addEventListener('click', (e) => {
+      if (!contactSection || !nameInput) return;
+      e.preventDefault();
+      contactSection.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      history.replaceState(null, '', '#contact');
+      setTimeout(() => {
+        nameInput.focus({ preventScroll: true });
+      }, prefersReducedMotion ? 0 : 450);
+    });
+  });
+
   const showDirectEmailFallback = (prefixText) => {
     feedback.textContent = `${prefixText} Email directly: `;
     const mailLink = document.createElement('a');
